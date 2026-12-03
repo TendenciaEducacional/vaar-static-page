@@ -1,0 +1,1 @@
+# vaar-static-page
