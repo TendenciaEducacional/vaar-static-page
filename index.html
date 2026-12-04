@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="theme-color" content="#0B0C0E" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulador VAAR 2027 | Tendência Consultoria Educacional</title>
+<meta name="description" content="Consulte a situação da sua rede no VAAR 2027, simule cenários e veja onde estão as oportunidades de recursos do Fundeb.">
+<link rel="icon" type="image/png" href="assets/img/simbolo-tendencia-claro.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800;900&display=swap">
+<link rel="stylesheet" href="assets/app.css">
+<script>
+  /* tema antes de desenhar a página: escolha salva ou o tema do sistema */
+  (function () { var t; try { t = localStorage.getItem("vaar-tema"); } catch (e) {}
+    if (t !== "light" && t !== "dark") t = window.matchMedia && matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", t); })();
+</script>
+<script src="assets/config.js"></script>
+</head>
+<body>
+<a class="pular" href="#principal">Pular para o conteúdo</a>
+
+<header class="topo">
+  <div class="topo-in">
+    <div class="logo"><img class="logo-img tema-escuro-img" src="assets/img/simbolo-tendencia-claro.png" alt="" width="46" height="27"><img class="logo-img tema-claro-img" src="assets/img/simbolo-tendencia-escuro.png" alt="" width="46" height="27"><span><b data-cfg="marca.nome">Tendência</b><small data-cfg="marca.subtitulo">Consultoria Educacional</small></span></div>
+    <div class="topo-dir">
+    <nav class="abas" role="tablist" aria-label="Seções">
+      <button role="tab" aria-selected="true" data-aba="rede">Minha rede</button>
+      <button role="tab" aria-selected="false" data-aba="radar" hidden>Radar de oportunidades</button>
+    </nav>
+    <button class="tema-btn" type="button" data-tema aria-label="Alternar tema claro e escuro" title="Alternar tema">
+      <svg class="lua" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+      <svg class="sol" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></svg>
+    </button>
+    </div>
+  </div>
+</header>
+
+<main id="principal">
+  <section class="hero">
+    <div class="hero-in">
+      <img class="hero-logo tema-escuro-img" src="assets/img/logo-tendencia-clara.png" alt="Tendência Consultoria Educacional" width="357" height="191"><img class="hero-logo tema-claro-img" src="assets/img/logo-tendencia-escura.png" alt="Tendência Consultoria Educacional" width="357" height="191">
+      <p class="selo">Complementação-VAAR · Fundeb · exercício <span data-meta="exercicio">2027</span></p>
+      <h1><span class="h1-a">Simulador VAAR</span><span class="h1-b">quanto sua rede recebe e quanto <em>poderia</em> receber</span></h1>
+      <p class="hero-sub">Diagnóstico da rede, simulador de cenários e um plano para capturar os recursos que ainda ficam na mesa.</p>
+      <div class="kpis" aria-live="polite">
+        <div><b data-kpi="benef">—</b><span>redes com VAAR</span></div>
+        <div><b data-kpi="total">—</b><span>montante previsto</span></div>
+        <div><b data-kpi="fora">—</b><span>redes sem o recurso</span></div>
+        <div><b data-kpi="permat">—</b><span>média por aluno nos municípios</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABA: MINHA REDE -->
+  <div id="aba-rede" class="aba" role="tabpanel">
+    <form class="busca" data-busca autocomplete="off" role="search">
+      <label for="q">Encontre sua rede</label>
+      <div class="busca-l">
+        <select id="uf" aria-label="Estado"><option value="">Todas as UFs</option></select>
+        <div class="busca-campo">
+          <input id="q" type="search" placeholder="Digite o município, o estado ou o código IBGE" role="combobox" aria-expanded="false" aria-controls="sug" aria-autocomplete="list">
+          <ul id="sug" role="listbox" hidden></ul>
+        </div>
+        <button class="btn" type="submit">Consultar</button>
+      </div>
+      <p class="busca-msg" data-msg aria-live="polite"></p>
+    </form>
+
+    <div id="painel" aria-live="polite"></div>
+  </div>
+
+  <!-- ABA: RADAR -->
+  <div id="aba-radar" class="aba" role="tabpanel" hidden>
+    <section class="cartao">
+      <div class="sec-cab">
+        <div><span class="sec-n">Equipe</span><h2>Radar de oportunidades</h2>
+        <p class="sec-sub">Redes ordenadas pelo valor que deixam de receber: parcelas não recebidas, habilitação perdida e espaço para aumentar o peso.</p></div>
+      </div>
+      <div class="radar-filtros">
+        <label>UF <select id="r-uf"></select></label>
+        <label>Situação
+          <select id="r-sit">
+            <option value="">Todas</option>
+            <option value="N">Não habilitadas</option>
+            <option value="H">Habilitadas sem parcela</option>
+            <option value="B1">Recebem só uma parcela</option>
+            <option value="B2">Recebem as duas parcelas</option>
+          </select></label>
+        <label>Rede
+          <select id="r-tipo"><option value="m">Municipais</option><option value="">Todas</option></select></label>
+        <label>Ganho de peso simulado
+          <select id="r-peso"><option value="0.1">+0,1</option><option value="0.2" selected>+0,2</option><option value="0.3">+0,3</option></select></label>
+        <button class="btn btn--sec" type="button" id="r-csv">Exportar CSV</button>
+      </div>
+      <div id="r-resumo" class="radar-resumo"></div>
+      <div class="tabela-w"><table class="tabela" id="r-tab"><thead></thead><tbody></tbody></table></div>
+    </section>
+  </div>
+</main>
+
+<footer class="rodape">
+  <div class="rodape-in">
+    <div>
+      <h3>Sobre os números</h3>
+      <p data-nota>Projeção da Tendência com base na fórmula de rateio do Inep e nos dados públicos do FNDE e do Censo Escolar.</p>
+    </div>
+    <div>
+      <h3>Fontes oficiais</h3>
+      <ul data-fontes></ul>
+    </div>
+    <div class="rodape-cta" data-cta></div>
+  </div>
+  <p class="rodape-fim">Simulador VAAR · <span data-cfg="marca.nome">Tendência</span> <span data-cfg="marca.subtitulo">Consultoria Educacional</span> · base de <span data-meta="gerado_em">—</span></p>
+</footer>
+
+<script src="assets/app.js"></script>
+</body>
+</html>
